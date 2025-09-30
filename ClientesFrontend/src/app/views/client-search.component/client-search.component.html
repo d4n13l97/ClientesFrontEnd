@@ -1,0 +1,25 @@
+<div class="container">
+  <mat-card>
+    <h1>Buscar Cliente</h1>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Numero de Identificación</mat-label>
+      <input matInput [(ngModel)]="identification" />
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="searchClient()" [disabled]="loading">
+      {{ loading ? 'Buscando...' : 'Buscar' }}
+    </button>
+
+    <div *ngIf="error" class="error">{{ error }}</div>
+
+    <mat-card *ngIf="client" class="result">
+      <p><strong>Número de Identificación:</strong> {{ client.identificacion }}</p>
+      <p><strong>Nombre:</strong> {{ client.nombre }}</p>
+      <p><strong>Apellido:</strong> {{ client.apellido }}</p>
+      <p><strong>Email:</strong> {{ client.email }}</p>
+      <p><strong>Fecha de Creación:</strong> {{ client.fechaCreacion }}</p>
+      <p><strong>Fecha de Actualización:</strong> {{ client.fechaActualizacion }}</p>
+    </mat-card>
+  </mat-card>
+</div>
